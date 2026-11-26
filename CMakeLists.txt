@@ -22,15 +22,21 @@ foreach(EXT_APP mxm_app huff_app to_con ci_lab to_lab sample_app sc hs_app lc ds
 endforeach()
 
 
-# Create the app module
-add_cfe_app(sch_lab
-    fsw/src/sch_lab_app.c
-    fsw/tables/sch_lab_table.c
-)
+set(SCH_LAB_SRCS fsw/src/sch_lab_app.c)
 
 if(SCH_LAB_APP_USE_STATIC_TABLE)
+  cfe_locate_implementation_file(SCH_LAB_TABLE_SRC "sch_lab_table.c"
+    FALLBACK_FILE "${CMAKE_CURRENT_SOURCE_DIR}/fsw/tables/sch_lab_table.c"
+    SUBDIR tables
+  )
+  list(APPEND SCH_LAB_SRCS ${SCH_LAB_TABLE_SRC})
   add_definitions(-DSCH_LAB_APP_USE_STATIC_TABLE=1)
-else()
+endif()
+
+# Create the app module
+add_cfe_app(sch_lab ${SCH_LAB_SRCS})
+
+if(NOT SCH_LAB_APP_USE_STATIC_TABLE)
   add_cfe_tables(sch_lab fsw/tables/sch_lab_table.c)
 endif()
 

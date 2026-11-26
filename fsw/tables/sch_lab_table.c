@@ -23,18 +23,6 @@
 /* This is for the standard set of CFE core app MsgID values */
 #include "cfe_msgids.h"
 
-#ifdef HAVE_TO_CON
-#include "to_con_msgids.h"
-#endif
-
-#ifdef HAVE_MXM_APP
-#include "mxm_app_msgids.h"
-#endif
-
-#ifdef HAVE_HUFF_APP
-#include "huff_app_msgids.h"
-#endif
-
 #ifdef HAVE_CI_LAB
 #include "ci_lab_msgids.h"
 #endif
@@ -47,7 +35,7 @@
 #include "sample_app_msgids.h"
 #endif
 
-#ifdef HAVE_HS_APP
+#ifdef HAVE_HS
 #include "hs_msgids.h"
 #endif
 
@@ -76,43 +64,16 @@
 **  3. If the table grows too big, increase SCH_LAB_MAX_SCHEDULE_ENTRIES
 */
 
-#ifndef MSG_APPS_HK_TICKS
-#define MSG_APPS_HK_TICKS        100
-#endif
-
-#ifndef MSG_MXM_HUFF_WORK_TICKS
-#define MSG_MXM_HUFF_WORK_TICKS   10
-#endif
-
-
 SCH_LAB_ScheduleTable_t SCH_LAB_ScheduleTable = {
-    .TickRate = 100,  /* Ticks per second. */
+    .TickRate = 100,
     .Config   = {
-        {CFE_SB_MSGID_WRAP_VALUE(CFE_ES_SEND_HK_MID),  100, 0}, /* Example of a 1hz packet */
-        {CFE_SB_MSGID_WRAP_VALUE(CFE_TBL_SEND_HK_MID),  96, 0},
+        {CFE_SB_MSGID_WRAP_VALUE(CFE_ES_SEND_HK_MID), 100, 0}, /* Example of a 1hz packet */
+        {CFE_SB_MSGID_WRAP_VALUE(CFE_TBL_SEND_HK_MID), 50, 0},
         {CFE_SB_MSGID_WRAP_VALUE(CFE_TIME_SEND_HK_MID), 98, 0},
-        {CFE_SB_MSGID_WRAP_VALUE(CFE_SB_SEND_HK_MID),   97, 0},
-        {CFE_SB_MSGID_WRAP_VALUE(CFE_EVS_SEND_HK_MID),  96, 0},
+        {CFE_SB_MSGID_WRAP_VALUE(CFE_SB_SEND_HK_MID), 97, 0},
+        {CFE_SB_MSGID_WRAP_VALUE(CFE_EVS_SEND_HK_MID), 96, 0},
 
 /* Example of including additional open source apps  */
-
-#ifdef HAVE_TO_CON
-        {CFE_SB_MSGID_WRAP_VALUE(TO_CON_SEND_HK_MID),    MSG_APPS_HK_TICKS,       0},
-#endif
-#ifdef HAVE_MXM_APP
-        {CFE_SB_MSGID_WRAP_VALUE(MXM_APP_SEND_HK_MID),   MSG_APPS_HK_TICKS,       0},
-        {CFE_SB_MSGID_WRAP_VALUE(MXM_APP_CMD_WORK_MID),  MSG_MXM_HUFF_WORK_TICKS, 0},
-#endif
-#ifdef HAVE_HUFF_APP
-        {CFE_SB_MSGID_WRAP_VALUE(HUFF_APP_SEND_HK_MID),  MSG_APPS_HK_TICKS,       0},
-        {CFE_SB_MSGID_WRAP_VALUE(HUFF_APP_CMD_WORK_MID), MSG_MXM_HUFF_WORK_TICKS, 0},
-#endif
-#ifdef HAVE_HS_APP
-        {CFE_SB_MSGID_WRAP_VALUE(HS_SEND_HK_MID),  100,  0},
-        {CFE_SB_MSGID_WRAP_VALUE(HS_WAKEUP_MID),  10,  0},
-#endif
-
-
 #ifdef HAVE_CI_LAB
         {CFE_SB_MSGID_WRAP_VALUE(CI_LAB_SEND_HK_MID), 95, 0},
 #endif
@@ -125,6 +86,9 @@ SCH_LAB_ScheduleTable_t SCH_LAB_ScheduleTable = {
 #ifdef HAVE_SC
         {CFE_SB_MSGID_WRAP_VALUE(SC_SEND_HK_MID), 92, 0},
         {CFE_SB_MSGID_WRAP_VALUE(SC_ONEHZ_WAKEUP_MID), 91, 0},
+#endif
+#ifdef HAVE_HS
+        {CFE_SB_MSGID_WRAP_VALUE(HS_SEND_HK_MID), 90, 0}, /* Example of a message that wouldn't be sent */
 #endif
 #ifdef HAVE_FM
         {CFE_SB_MSGID_WRAP_VALUE(FM_SEND_HK_MID), 101, 0},
@@ -146,6 +110,4 @@ SCH_LAB_ScheduleTable_t SCH_LAB_ScheduleTable = {
 **    3) a brief description of the contents of the file image
 **    4) the desired name of the table image binary file that is cFE compatible
 */
-#ifndef SCH_LAB_APP_USE_STATIC_TABLE
-CFE_TBL_FILEDEF(SCH_LAB_ScheduleTable, SCH_LAB_APP.ScheduleTable, Schedule Lab MsgID Table, sch_lab.tbl)
-#endif
+CFE_TBL_FILEDEF(SCH_LAB_ScheduleTable, SCH_LAB_APP.ScheduleTable, Schedule Lab MsgID Table, sch_lab_table.tbl)
